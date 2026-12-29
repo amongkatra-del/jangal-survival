@@ -1,0 +1,224 @@
+:root {
+    --bg: #0e120d;
+    --panel: rgba(16, 21, 15, 0.92);
+    --line: #2c3527;
+    --text: #e9eee6;
+    --muted: #97a38f;
+    --accent: #7fc96b;
+    --accent-deep: #3c7a33;
+    --warn: #e0a84e;
+    --danger: #d96a55;
+    --radius: 10px;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  #game { position: fixed; inset: 0; display: block; touch-action: none; }
+  .hidden { display: none !important; }
+
+  /* ---------- Menu ---------- */
+  #menu {
+    position: fixed; inset: 0; z-index: 40;
+    display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(1200px 600px at 20% -10%, rgba(127,201,107,0.10), transparent 60%),
+      radial-gradient(900px 500px at 90% 110%, rgba(224,168,78,0.07), transparent 60%),
+      var(--bg);
+    padding: 20px; overflow-y: auto;
+  }
+  .menu-card { width: min(560px, 100%); }
+  .menu-card h1 {
+    font-family: var(--mono);
+    font-size: clamp(34px, 7vw, 52px);
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+  .menu-card .tag { color: var(--muted); margin: 6px 0 22px; font-size: 14px; line-height: 1.6; }
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 6px; font-family: var(--mono);
+  }
+  .field input {
+    width: 100%; background: #141a12; border: 1px solid var(--line);
+    border-radius: var(--radius); color: var(--text);
+    padding: 12px 14px; font-size: 15px; font-family: var(--mono);
+  }
+  .field input:focus { outline: 2px solid var(--accent-deep); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 10px; }
+  .btn {
+    border: 1px solid var(--line); background: #1a2117; color: var(--text);
+    border-radius: var(--radius); padding: 13px 22px; font-size: 14px;
+    font-family: var(--mono); font-weight: 700; letter-spacing: 0.05em;
+    cursor: pointer; transition: transform 0.1s ease, border-color 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--accent-deep); }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #10230c; }
+  .btn.primary:hover { filter: brightness(1.07); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  #mpStatus { font-size: 12px; color: var(--warn); font-family: var(--mono); min-height: 18px; margin-top: 4px; }
+  .controls-help {
+    margin-top: 22px; border-top: 1px solid var(--line); padding-top: 16px;
+    font-size: 12.5px; color: var(--muted); line-height: 2;
+  }
+  .controls-help b { color: var(--text); font-family: var(--mono); font-weight: 600; }
+  kbd {
+    background: #1a2117; border: 1px solid var(--line); border-radius: 4px;
+    padding: 1px 6px; font-family: var(--mono); font-size: 11px; color: var(--text);
+  }
+
+  /* ---------- HUD ---------- */
+  #hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; font-family: var(--mono); }
+  #vitals { position: absolute; top: 14px; left: 14px; width: 210px; }
+  .bar { height: 16px; background: rgba(14,18,13,0.8); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-bottom: 6px; position: relative; }
+  .bar .fill { height: 100%; transition: width 0.2s ease; }
+  .bar .txt { position: absolute; inset: 0; font-size: 10px; display: flex; align-items: center; justify-content: center; letter-spacing: 0.08em; text-shadow: 0 1px 2px rgba(0,0,0,0.8); }
+  #hpFill { background: linear-gradient(90deg, #b8503f, #d96a55); }
+  #hgFill { background: linear-gradient(90deg, #b0812f, #e0a84e); }
+  #clock { font-size: 12px; color: var(--text); text-shadow: 0 1px 3px rgba(0,0,0,0.9); margin-top: 2px; }
+  #questTracker {
+    position: absolute; top: 108px; left: 14px; width: 240px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 10px 12px; font-size: 12px; line-height: 1.55;
+  }
+  #questTracker .q-title { color: var(--warn); font-size: 10px; letter-spacing: 0.12em; margin-bottom: 4px; }
+  #questTracker .q-desc { color: var(--text); }
+  #questTracker .q-prog { color: var(--muted); font-size: 11px; margin-top: 3px; }
+  #topRight { position: absolute; top: 14px; right: 14px; text-align: right; }
+  #minimap { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); display: block; }
+  #online { font-size: 11px; color: var(--muted); margin-top: 6px; text-shadow: 0 1px 2px #000; }
+  #invStrip {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 7px 10px; font-size: 12px;
+  }
+  #invStrip span { color: var(--muted); }
+  #invStrip b { color: var(--text); font-weight: 600; margin-right: 8px; }
+  #hotbar {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; pointer-events: auto;
+  }
+  .slot {
+    width: 58px; height: 62px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); cursor: pointer; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    color: var(--muted); font-family: var(--mono);
+  }
+  .slot canvas { width: 26px; height: 26px; }
+  .slot .s-name { font-size: 8.5px; letter-spacing: 0.02em; }
+  .slot .s-key { position: absolute; top: 3px; left: 5px; font-size: 9px; color: var(--muted); }
+  .slot .s-count { position: absolute; top: 3px; right: 5px; font-size: 9px; color: var(--warn); }
+  .slot.active { border-color: var(--accent); color: var(--text); box-shadow: 0 0 0 1px var(--accent-deep); }
+  .slot.locked { opacity: 0.4; }
+  #toasts {
+    position: absolute; bottom: 96px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px; width: min(480px, 90vw);
+  }
+  .toast {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 8px 16px; font-size: 12.5px; color: var(--text); text-align: center;
+    animation: toastIn 0.25s ease; max-width: 100%;
+  }
+  .toast.good { border-color: var(--accent-deep); color: var(--accent); }
+  .toast.bad { border-color: #7a3a2e; color: var(--danger); }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  #chatLog {
+    position: absolute; bottom: 96px; left: 14px; width: min(320px, 60vw);
+    display: flex; flex-direction: column; gap: 4px; font-size: 12px;
+  }
+  .chat-msg { background: rgba(14,18,13,0.75); border-radius: 8px; padding: 5px 10px; line-height: 1.45; word-break: break-word; }
+  .chat-msg .cn { color: var(--accent); font-weight: 600; }
+  .chat-msg.sys { color: var(--muted); font-style: italic; }
+  #chatBox {
+    position: absolute; bottom: 60px; left: 14px; width: min(340px, 70vw); pointer-events: auto;
+  }
+  #chatInput {
+    width: 100%; background: var(--panel); border: 1px solid var(--accent-deep);
+    border-radius: var(--radius); color: var(--text); padding: 10px 12px;
+    font-size: 13px; font-family: var(--mono);
+  }
+  #chatInput:focus { outline: none; border-color: var(--accent); }
+  #emotes { display: flex; gap: 6px; margin-top: 6px; }
+  #emotes button {
+    background: var(--panel); border: 1px solid var(--line); color: var(--muted);
+    border-radius: 8px; padding: 4px 10px; font-size: 11px; font-family: var(--mono); cursor: pointer;
+  }
+  #emotes button:hover { color: var(--text); border-color: var(--accent-deep); }
+
+  /* ---------- Craft / Pause / Death ---------- */
+  .modal {
+    position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center;
+    background: rgba(10, 13, 9, 0.72); padding: 18px;
+  }
+  .modal-card {
+    width: min(620px, 100%); max-height: 86vh; overflow-y: auto;
+    background: #131810; border: 1px solid var(--line); border-radius: 14px; padding: 22px;
+  }
+  .modal-card h2 { font-family: var(--mono); font-size: 18px; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 4px; }
+  .modal-card .sub { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+  #recipeGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { #recipeGrid { grid-template-columns: 1fr; } }
+  .recipe {
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 12px;
+    display: flex; flex-direction: column; gap: 6px; background: #171d13;
+  }
+  .recipe .r-name { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+  .recipe .r-desc { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .recipe .r-cost { font-family: var(--mono); font-size: 11px; color: var(--warn); }
+  .recipe .r-cost .lack { color: var(--danger); }
+  .recipe button {
+    margin-top: 4px; background: var(--accent); color: #10230c; border: none; border-radius: 8px;
+    padding: 8px; font-family: var(--mono); font-weight: 700; font-size: 12px; cursor: pointer;
+  }
+  .recipe button:disabled { background: #2a3324; color: var(--muted); cursor: default; }
+  .modal-close { margin-top: 16px; width: 100%; }
+  #death .modal-card { text-align: center; width: min(420px, 100%); }
+  #death h2 { color: var(--danger); font-size: 26px; }
+  #death .sub { margin: 10px 0 18px; }
+  #pause .modal-card { width: min(420px, 100%); }
+  #pause .btn { width: 100%; margin-bottom: 8px; }
+
+  /* ---------- Touch controls ---------- */
+  #touchUI { position: fixed; inset: 0; z-index: 15; pointer-events: none; display: none; }
+  body.coarse #touchUI { display: block; }
+  .tbtn {
+    position: absolute; pointer-events: auto; width: 64px; height: 64px; border-radius: 50%;
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    font-family: var(--mono); font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tbtn:active { background: var(--accent-deep); }
+  #tAttack { right: 20px; bottom: 100px; width: 78px; height: 78px; border-color: var(--accent-deep); }
+  #tInteract { right: 110px; bottom: 92px; }
+  #tEat { right: 30px; bottom: 196px; }
+  #tCraft { right: 118px; bottom: 176px; }
+  #joyBase {
+    position: absolute; width: 110px; height: 110px; border-radius: 50%;
+    border: 1px solid var(--line); background: rgba(16,21,15,0.5); display: none;
+  }
+  #joyKnob {
+    position: absolute; width: 46px; height: 46px; border-radius: 50%;
+    background: rgba(127,201,107,0.35); border: 1px solid var(--accent-deep);
+  }
+  @media (max-width: 700px) {
+    #questTracker { width: 190px; font-size: 11px; top: 100px; }
+    #invStrip { top: auto; bottom: 84px; font-size: 10.5px; padding: 5px 8px; }
+    #invStrip b { margin-right: 5px; }
+    .slot { width: 44px; height: 52px; }
+    .slot canvas { width: 20px; height: 20px; }
+    .slot .s-name { display: none; }
+    #minimap { width: 90px; height: 90px; }
+    #vitals { width: 160px; }
+    #chatLog { bottom: 150px; }
+  }
