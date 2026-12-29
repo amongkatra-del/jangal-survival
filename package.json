@@ -1,0 +1,14 @@
+{
+  "name": "jangal-survival",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-protocol.js"
+  },
+  "license": "MIT",
+  "description": "Open world multiplayer survival game (browser)",
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}
