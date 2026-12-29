@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>JANGAL - Open World Survival</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="vitals">
+    <div class="bar"><div class="fill" id="hpFill"></div><div class="txt" id="hpTxt"></div></div>
+    <div class="bar"><div class="fill" id="hgFill"></div><div class="txt" id="hgTxt"></div></div>
+    <div id="clock"></div>
+  </div>
+  <div id="questTracker">
+    <div class="q-title">TASK</div>
+    <div class="q-desc" id="qDesc"></div>
+    <div class="q-prog" id="qProg"></div>
+  </div>
+  <div id="invStrip"></div>
+  <div id="topRight">
+    <canvas id="minimap" width="120" height="120"></canvas>
+    <div id="online"></div>
+  </div>
+  <div id="hotbar"></div>
+  <div id="toasts"></div>
+  <div id="chatLog"></div>
+  <div id="chatBox" class="hidden">
+    <input id="chatInput" maxlength="160" placeholder="Message likho, Enter se bhejo" autocomplete="off">
+    <div id="emotes">
+      <button data-m="Namaste!">Namaste!</button>
+      <button data-m="Madad chahiye!">Madad!</button>
+      <button data-m="Idhar aao!">Idhar aao</button>
+    </div>
+  </div>
+</div>
+
+<div id="touchUI">
+  <div id="joyBase"><div id="joyKnob"></div></div>
+  <button class="tbtn" id="tAttack">MAARO</button>
+  <button class="tbtn" id="tInteract">E</button>
+  <button class="tbtn" id="tEat">KHAO</button>
+  <button class="tbtn" id="tCraft">CRAFT</button>
+</div>
+
+<div id="menu">
+  <div class="menu-card">
+    <h1>JANGAL</h1>
+    <p class="tag">Open world survival: ped kaato, patthar todo, craft karo, ghar banao, tasks poore karo. Raat mein monsters aate hain. Dosto ke saath multiplayer mein khelo aur chat karo.</p>
+    <div class="field">
+      <label for="nameInput">Aapka naam</label>
+      <input id="nameInput" maxlength="16" placeholder="Survivor" autocomplete="off">
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="soloBtn">SOLO KHELO</button>
+      <button class="btn" id="continueBtn">SAVE CONTINUE</button>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <label for="mpUrl">Multiplayer server address</label>
+      <input id="mpUrl" placeholder="ws://localhost:8080" autocomplete="off">
+    </div>
+    <div class="btn-row" style="margin-top:0">
+      <button class="btn" id="mpBtn">MULTIPLAYER JOIN</button>
+    </div>
+    <div id="mpStatus"></div>
+    <div class="controls-help">
+      <b>Controls:</b> <kbd>W A S D</kbd> chalna &nbsp; <kbd>Shift</kbd> daudna &nbsp; <kbd>Click</kbd> maarna / todna / banana<br>
+      <kbd>1-8</kbd> hotbar &nbsp; <kbd>C</kbd> crafting &nbsp; <kbd>E</kbd> darwaza / cook &nbsp; <kbd>F</kbd> khana khao<br>
+      <kbd>T</kbd> chat (multiplayer) &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>Esc</kbd> menu<br>
+      Mobile: left side drag = chalna, right buttons = actions. Ped ke paas jaakar click karo.
+    </div>
+  </div>
+</div>
+
+<div id="craft" class="modal hidden">
+  <div class="modal-card">
+    <h2>CRAFTING</h2>
+    <div class="sub">Resources jama karo, phir yahan se tools aur building parts banao. Building part select karke zameen par click karo.</div>
+    <div id="recipeGrid"></div>
+    <button class="btn modal-close" id="craftClose">BAND KARO (C)</button>
+  </div>
+</div>
+
+<div id="pause" class="modal hidden">
+  <div class="modal-card">
+    <h2>GAME MENU</h2>
+    <div class="sub" id="pauseSub"></div>
+    <button class="btn primary" id="resumeBtn">WAPAS KHELO</button>
+    <button class="btn" id="saveBtn">SAVE KARO</button>
+    <button class="btn" id="quitBtn">MAIN MENU</button>
+  </div>
+</div>
+
+<div id="death" class="modal hidden">
+  <div class="modal-card">
+    <h2>AAP MAR GAYE</h2>
+    <div class="sub" id="deathSub"></div>
+    <button class="btn primary" id="respawnBtn">RESPAWN</button>
+    <button class="btn modal-close" id="deathQuit">MAIN MENU</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
